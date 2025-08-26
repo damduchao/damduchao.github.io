@@ -1,0 +1,75 @@
+#,Hanzi,Pinyin,POS,VI,Level,Context
+1,我,wǒ,N,"tôi",Novice 1,個人資料
+2,你／妳,nǐ,N,"bạn (anh/chị)",Novice 1,個人資料
+3,他／她,tā,N,"anh ấy / cô ấy",Novice 1,個人資料
+4,我們,wǒmen,N,"chúng tôi / chúng ta",Novice 1,個人資料
+5,你們／妳們,nǐmen,N,"các bạn",Novice 1,個人資料
+6,他們／她們,tāmen,N,"họ",Novice 1,個人資料
+7,您,nín,N,"ngài (lịch sự)",Novice 1,個人資料
+8,誰,shéi,N,"ai",Novice 1,個人資料
+9,姓名,xìngmíng,N,"họ và tên",Novice 1,個人資料
+10,人,rén,N,"người",Novice 1,個人資料
+11,國,guó,N,"nước, quốc gia",Novice 1,個人資料
+12,中國,Zhōngguó,N,"Trung Quốc",Novice 1,個人資料
+13,美國,Měiguó,N,"Mỹ (Hoa Kỳ)",Novice 1,個人資料
+14,日本,Rìběn,N,"Nhật Bản",Novice 1,個人資料
+15,台灣／臺灣,Táiwān,N,"Đài Loan",Novice 1,個人資料
+16,名字,míngzi,N,"tên",Novice 1,個人資料
+17,家,jiā,N,"nhà, gia đình",Novice 1,個人資料
+18,電話,diànhuà,N,"điện thoại (số điện thoại)",Novice 1,個人資料
+19,時間,shíjiān,N,"thời gian",Novice 1,個人資料
+20,小時,xiǎoshí,N,"giờ (đơn vị)",Novice 1,個人資料
+21,現在,xiànzài,N,"hiện tại, bây giờ",Novice 1,個人資料
+22,今年,jīnnián,N,"năm nay",Novice 1,個人資料
+23,今天,jīntiān,N,"hôm nay",Novice 1,個人資料
+24,明天,míngtiān,N,"ngày mai",Novice 1,個人資料
+25,昨天,zuótiān,N,"hôm qua",Novice 1,個人資料
+26,早上,zǎoshang,N,"buổi sáng sớm",Novice 1,個人資料
+27,上午,shàngwǔ,N,"buổi sáng",Novice 1,個人資料
+28,中午,zhōngwǔ,N,"buổi trưa",Novice 1,個人資料
+29,下午,xiàwǔ,N,"buổi chiều",Novice 1,個人資料
+30,晚上,wǎnshàng,N,"buổi tối",Novice 1,個人資料
+31,一,yī,N,"một",Novice 1,個人資料
+32,二,èr,N,"hai",Novice 1,個人資料
+33,三,sān,N,"ba",Novice 1,個人資料
+34,四,sì,N,"bốn",Novice 1,個人資料
+35,五,wǔ,N,"năm (số)",Novice 1,個人資料
+36,六,liù,N,"sáu",Novice 1,個人資料
+37,七,qī,N,"bảy",Novice 1,個人資料
+38,八,bā,N,"tám",Novice 1,個人資料
+39,九,jiǔ,N,"chín",Novice 1,個人資料
+40,十,shí,N,"mười",Novice 1,個人資料
+41,兩,liǎng,N,"hai (dùng trước lượng từ)",Novice 1,個人資料
+42,尤其,yóuqí,Adv,"đặc biệt là, nhất là",Level 2,其他
+43,越,yuè,Adv,"càng, ngày càng",Level 2,其他
+44,正,zhèng,Det/Adv,"đang; đúng/chính",Level 2,其他
+45,只要,zhǐyào,Conj,"chỉ cần",Level 2,其他
+46,最好,zuìhǎo,Adv,"tốt nhất; tốt hơn là",Level 2,其他
+47,同樣,tóngyàng,Adv / Adj,"giống nhau, như nhau; tương tự",Level 2,其他
+48,空,kōng,Vs,"trống rỗng, rỗng không",Level 2,其他
+49,空,kòng,Vs,"rảnh, trống (lịch/ thời gian)",Level 2,其他
+50,連,lián,Conj/Vst,"ngay cả; liên kết",Level 2,其他
+51,倍,bèi,N,"lần, gấp bội",Level 2,其他
+52,包括,bāokuò,Vst,"bao gồm",Level 2,其他
+53,步,bù,M,"bước (lượng từ)",Level 2,其他
+54,當時,dāngshí,N,"lúc đó, khi ấy",Level 2,其他
+55,等到,děngdào,Prep/Conj,"đến khi, đợi đến",Level 2,其他
+56,煩,fán,Vs,"phiền, phiền phức",Level 2,其他
+57,剛好,gānghǎo,Vs/Adv,"vừa hay, vừa đúng",Level 2,其他
+58,或者,huòzhě,Conj,"hoặc là",Level 2,其他
+59,哇,wā,Ptc,"ôi/wa (thán từ)",Level 2,其他
+60,需,xū,Vst,"cần",Level 2,其他
+61,須,xū,Adv,"phải, cần (như trong 必須)",Level 2,其他
+62,直接,zhíjiē,Vs/Adv,"trực tiếp",Level 2,其他
+63,總,zǒng,Adv,"luôn, lúc nào cũng; tổng là",Level 2,其他
+64,跑,pǎo,V,"chạy",Level 2,其他
+65,且,qiě,Conj,"và, hơn nữa",Level 2,其他
+66,比方,bǐfāng,N,"ví dụ",Level 2,其他
+67,比方說,bǐfāngshuō,V/Fr.,"ví dụ như",Level 2,其他
+68,傳,chuán,V,"truyền, chuyển, gửi",Level 2,其他
+69,另,lìng,Det,"khác, nữa",Level 2,其他
+70,另外,lìngwài,Conj/Det,"ngoài ra; khác",Level 2,其他
+71,左右,zuǒyòu,N/V,"trái phải; khoảng chừng",Level 2,其他
+72,當,dāng,Prep/V,"làm, đảm nhiệm; làm (giới từ 'as')",Level 2,其他
+73,類,lèi,M,"loại (chủng loại)",Level 2,其他
+74,樣,yàng,M,"dạng, kiểu",Level 2,其他
