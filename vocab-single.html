@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Từ vựng Trung - file đơn HTML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    :root{--fg:#111;--bg:#fff;--muted:#6b7280;--accent:#2563eb;--border:#e5e7eb}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans","Noto Sans TC",system-ui,-apple-system,Segoe UI,Roboto,Arial,"Apple Color Emoji","Segoe UI Emoji";}
+    header{padding:20px 16px 0;}
+    h1{margin:0 0 6px 0;font-size:clamp(20px,3vw,28px)}
+    .sub{margin:0 0 12px 0;color:var(--muted)}
+    .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(4px);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    .controls input[type=search]{flex:1;min-width:260px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font-size:16px}
+    .filters{display:flex;gap:14px;align-items:center;color:#222}
+    .actions{margin-left:auto;display:flex;gap:8px}
+    button{border:1px solid var(--border);background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+    button:hover{border-color:var(--accent);color:var(--accent)}
+    main{padding:8px 0 32px}
+    table{width:100%;border-collapse:collapse}
+    thead th{position:sticky;top:64px;background:#fff;border-bottom:2px solid var(--border);padding:10px 8px;text-align:left}
+    tbody td{border-bottom:1px solid var(--border);padding:10px 8px;vertical-align:top}
+    tbody tr:hover{background:#fafafa}
+    code{background:#f3f4f6;padding:2px 6px;border-radius:6px}
+    @media (max-width:720px){
+      thead th:nth-child(7),tbody td:nth-child(7){display:none}
+      thead th:nth-child(6),tbody td:nth-child(6){display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Tra nghĩa từ vựng (Novice 1 + Level 2)</h1>
+    <p class="sub">File đơn (chỉ HTML). Gõ tiếng Trung / pinyin / tiếng Việt để tìm — hỗ trợ tìm không dấu.</p>
+  </header>
+
+  <section class="controls">
+    <input id="q" type="search" placeholder="Tìm: 我 / wo / wǒ / toi / 'điện thoại'..." autofocus />
+    <div class="filters">
+      <label><input type="checkbox" class="lev" value="Novice 1" checked> Novice 1 (1/4)</label>
+      <label><input type="checkbox" class="lev" value="Level 2" checked> Level 2 (12/12)</label>
+    </div>
+    <div class="actions">
+      <button id="clear">Xóa tìm kiếm</button>
+      <button id="export">Xuất CSV</button>
+    </div>
+  </section>
+
+  <main>
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Hán tự</th>
+          <th>Pinyin</th>
+          <th>Từ loại</th>
+          <th>Nghĩa tiếng Việt</th>
+          <th>Level</th>
+          <th>Context</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>Để thêm từ mới: bấm <kbd>F12</kbd> → gõ <code>VOCAB.push(&#123;...&#125;)</code> rồi lưu lại file trong trình soạn thảo.</p>
+  </footer>
+
+  <script>
+    const VOCAB = [{"level": "Novice 1", "context": "個人資料", "hanzi": "我", "pinyin": "wǒ", "pos": "N", "vi": "tôi"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "你／妳", "pinyin": "nǐ", "pos": "N", "vi": "bạn (anh/chị)"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "他／她", "pinyin": "tā", "pos": "N", "vi": "anh ấy / cô ấy"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "我們", "pinyin": "wǒmen", "pos": "N", "vi": "chúng tôi / chúng ta"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "你們／妳們", "pinyin": "nǐmen", "pos": "N", "vi": "các bạn"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "他們／她們", "pinyin": "tāmen", "pos": "N", "vi": "họ"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "您", "pinyin": "nín", "pos": "N", "vi": "ngài (lịch sự)"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "誰", "pinyin": "shéi", "pos": "N", "vi": "ai"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "姓名", "pinyin": "xìngmíng", "pos": "N", "vi": "họ và tên"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "人", "pinyin": "rén", "pos": "N", "vi": "người"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "國", "pinyin": "guó", "pos": "N", "vi": "nước, quốc gia"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "中國", "pinyin": "Zhōngguó", "pos": "N", "vi": "Trung Quốc"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "美國", "pinyin": "Měiguó", "pos": "N", "vi": "Mỹ (Hoa Kỳ)"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "日本", "pinyin": "Rìběn", "pos": "N", "vi": "Nhật Bản"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "台灣／臺灣", "pinyin": "Táiwān", "pos": "N", "vi": "Đài Loan"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "名字", "pinyin": "míngzi", "pos": "N", "vi": "tên"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "家", "pinyin": "jiā", "pos": "N", "vi": "nhà, gia đình"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "電話", "pinyin": "diànhuà", "pos": "N", "vi": "điện thoại (số điện thoại)"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "時間", "pinyin": "shíjiān", "pos": "N", "vi": "thời gian"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "小時", "pinyin": "xiǎoshí", "pos": "N", "vi": "giờ (đơn vị)"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "現在", "pinyin": "xiànzài", "pos": "N", "vi": "hiện tại, bây giờ"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "今年", "pinyin": "jīnnián", "pos": "N", "vi": "năm nay"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "今天", "pinyin": "jīntiān", "pos": "N", "vi": "hôm nay"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "明天", "pinyin": "míngtiān", "pos": "N", "vi": "ngày mai"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "昨天", "pinyin": "zuótiān", "pos": "N", "vi": "hôm qua"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "早上", "pinyin": "zǎoshang", "pos": "N", "vi": "buổi sáng sớm"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "上午", "pinyin": "shàngwǔ", "pos": "N", "vi": "buổi sáng"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "中午", "pinyin": "zhōngwǔ", "pos": "N", "vi": "buổi trưa"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "下午", "pinyin": "xiàwǔ", "pos": "N", "vi": "buổi chiều"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "晚上", "pinyin": "wǎnshàng", "pos": "N", "vi": "buổi tối"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "一", "pinyin": "yī", "pos": "N", "vi": "một"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "二", "pinyin": "èr", "pos": "N", "vi": "hai"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "三", "pinyin": "sān", "pos": "N", "vi": "ba"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "四", "pinyin": "sì", "pos": "N", "vi": "bốn"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "五", "pinyin": "wǔ", "pos": "N", "vi": "năm (số)"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "六", "pinyin": "liù", "pos": "N", "vi": "sáu"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "七", "pinyin": "qī", "pos": "N", "vi": "bảy"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "八", "pinyin": "bā", "pos": "N", "vi": "tám"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "九", "pinyin": "jiǔ", "pos": "N", "vi": "chín"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "十", "pinyin": "shí", "pos": "N", "vi": "mười"}, {"level": "Novice 1", "context": "個人資料", "hanzi": "兩", "pinyin": "liǎng", "pos": "N", "vi": "hai (dùng trước lượng từ)"}, {"level": "Level 2", "context": "其他", "hanzi": "尤其", "pinyin": "yóuqí", "pos": "Adv", "vi": "đặc biệt là, nhất là"}, {"level": "Level 2", "context": "其他", "hanzi": "越", "pinyin": "yuè", "pos": "Adv", "vi": "càng, ngày càng"}, {"level": "Level 2", "context": "其他", "hanzi": "正", "pinyin": "zhèng", "pos": "Det/Adv", "vi": "đang; đúng/chính"}, {"level": "Level 2", "context": "其他", "hanzi": "只要", "pinyin": "zhǐyào", "pos": "Conj", "vi": "chỉ cần"}, {"level": "Level 2", "context": "其他", "hanzi": "最好", "pinyin": "zuìhǎo", "pos": "Adv", "vi": "tốt nhất; tốt hơn là"}, {"level": "Level 2", "context": "其他", "hanzi": "同樣", "pinyin": "tóngyàng", "pos": "Adv / Adj", "vi": "giống nhau, như nhau; tương tự"}, {"level": "Level 2", "context": "其他", "hanzi": "空", "pinyin": "kōng", "pos": "Vs", "vi": "trống rỗng, rỗng không"}, {"level": "Level 2", "context": "其他", "hanzi": "空", "pinyin": "kòng", "pos": "Vs", "vi": "rảnh, trống (lịch/ thời gian)"}, {"level": "Level 2", "context": "其他", "hanzi": "連", "pinyin": "lián", "pos": "Conj/Vst", "vi": "ngay cả; liên kết"}, {"level": "Level 2", "context": "其他", "hanzi": "倍", "pinyin": "bèi", "pos": "N", "vi": "lần, gấp bội"}, {"level": "Level 2", "context": "其他", "hanzi": "包括", "pinyin": "bāokuò", "pos": "Vst", "vi": "bao gồm"}, {"level": "Level 2", "context": "其他", "hanzi": "步", "pinyin": "bù", "pos": "M", "vi": "bước (lượng từ)"}, {"level": "Level 2", "context": "其他", "hanzi": "當時", "pinyin": "dāngshí", "pos": "N", "vi": "lúc đó, khi ấy"}, {"level": "Level 2", "context": "其他", "hanzi": "等到", "pinyin": "děngdào", "pos": "Prep/Conj", "vi": "đến khi, đợi đến"}, {"level": "Level 2", "context": "其他", "hanzi": "煩", "pinyin": "fán", "pos": "Vs", "vi": "phiền, phiền phức"}, {"level": "Level 2", "context": "其他", "hanzi": "剛好", "pinyin": "gānghǎo", "pos": "Vs/Adv", "vi": "vừa hay, vừa đúng"}, {"level": "Level 2", "context": "其他", "hanzi": "或者", "pinyin": "huòzhě", "pos": "Conj", "vi": "hoặc là"}, {"level": "Level 2", "context": "其他", "hanzi": "哇", "pinyin": "wā", "pos": "Ptc", "vi": "ôi/wa (thán từ)"}, {"level": "Level 2", "context": "其他", "hanzi": "需", "pinyin": "xū", "pos": "Vst", "vi": "cần"}, {"level": "Level 2", "context": "其他", "hanzi": "須", "pinyin": "xū", "pos": "Adv", "vi": "phải, cần (như trong 必須)"}, {"level": "Level 2", "context": "其他", "hanzi": "直接", "pinyin": "zhíjiē", "pos": "Vs/Adv", "vi": "trực tiếp"}, {"level": "Level 2", "context": "其他", "hanzi": "總", "pinyin": "zǒng", "pos": "Adv", "vi": "luôn, lúc nào cũng; tổng là"}, {"level": "Level 2", "context": "其他", "hanzi": "跑", "pinyin": "pǎo", "pos": "V", "vi": "chạy"}, {"level": "Level 2", "context": "其他", "hanzi": "且", "pinyin": "qiě", "pos": "Conj", "vi": "và, hơn nữa"}, {"level": "Level 2", "context": "其他", "hanzi": "比方", "pinyin": "bǐfāng", "pos": "N", "vi": "ví dụ"}, {"level": "Level 2", "context": "其他", "hanzi": "比方說", "pinyin": "bǐfāngshuō", "pos": "V/Fr.", "vi": "ví dụ như"}, {"level": "Level 2", "context": "其他", "hanzi": "傳", "pinyin": "chuán", "pos": "V", "vi": "truyền, chuyển, gửi"}, {"level": "Level 2", "context": "其他", "hanzi": "另", "pinyin": "lìng", "pos": "Det", "vi": "khác, nữa"}, {"level": "Level 2", "context": "其他", "hanzi": "另外", "pinyin": "lìngwài", "pos": "Conj/Det", "vi": "ngoài ra; khác"}, {"level": "Level 2", "context": "其他", "hanzi": "左右", "pinyin": "zuǒyòu", "pos": "N/V", "vi": "trái phải; khoảng chừng"}, {"level": "Level 2", "context": "其他", "hanzi": "當", "pinyin": "dāng", "pos": "Prep/V", "vi": "làm, đảm nhiệm; làm (giới từ 'as')"}, {"level": "Level 2", "context": "其他", "hanzi": "類", "pinyin": "lèi", "pos": "M", "vi": "loại (chủng loại)"}, {"level": "Level 2", "context": "其他", "hanzi": "樣", "pinyin": "yàng", "pos": "M", "vi": "dạng, kiểu"}];
+
+    (function(){
+      const tblBody = document.querySelector("#tbl tbody");
+      const q = document.getElementById("q");
+      const levChecks = Array.from(document.querySelectorAll(".lev"));
+      const clearBtn = document.getElementById("clear");
+      const exportBtn = document.getElementById("export");
+
+      function stripDiacritics(s){
+        return (s||"")
+          .toString()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g,'')
+          .toLowerCase();
+      }
+
+      function render(){
+        const levels = new Set( levChecks.filter(c=>c.checked).map(c=>c.value) );
+        const term = stripDiacritics(q.value.trim());
+        const rows = (VOCAB||[]).filter(item => levels.has(item.level)).filter(item => {
+          if(!term) return true;
+          const hay = [
+            item.hanzi,
+            item.pinyin,
+            item.vi,
+            item.pos,
+            item.context
+          ].map(x=>stripDiacritics(x)).join(" ");
+          return hay.includes(term);
+        });
+        tblBody.innerHTML = "";
+        rows.forEach((it,idx)=>{
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${idx+1}</td>
+            <td class="zh">${it.hanzi}</td>
+            <td>${it.pinyin}</td>
+            <td>${it.pos||""}</td>
+            <td>${it.vi||""}</td>
+            <td>${it.level}</td>
+            <td>${it.context||""}</td>`;
+          tblBody.appendChild(tr);
+        });
+      }
+
+      function exportCSV(){
+        const header = ["#", "Hanzi", "Pinyin", "POS", "VI", "Level", "Context"];
+        const levels = new Set( levChecks.filter(c=>c.checked).map(c=>c.value) );
+        const term = stripDiacritics(q.value.trim());
+        const rows = (VOCAB||[]).filter(item => levels.has(item.level)).filter(item => {
+          if(!term) return true;
+          const hay = [item.hanzi,item.pinyin,item.vi,item.pos,item.context].map(x=>stripDiacritics(x)).join(" ");
+          return hay.includes(term);
+        });
+        const lines = [header.join(",")].concat(rows.map((it,i)=>{
+          const arr = [i+1,it.hanzi,it.pinyin,it.pos||"",`"${(it.vi||"").replace(/"/g,'""')}"`,
+                       it.level,it.context||""];
+          return arr.join(",");
+        }));
+        const blob = new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8;"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "vocab_export.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      q.addEventListener("input", render);
+      levChecks.forEach(c=>c.addEventListener("change", render));
+      clearBtn.addEventListener("click", ()=>{ q.value=""; render(); });
+      exportBtn.addEventListener("click", exportCSV);
+      render();
+    })();
+  </script>
+</body>
+</html>
