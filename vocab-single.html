@@ -26,6 +26,8 @@
     tbody td{border-bottom:1px solid var(--border);padding:10px 8px;vertical-align:top}
     tbody tr:hover{background:#fafafa}
     code{background:#f3f4f6;padding:2px 6px;border-radius:6px}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:#fff}
+    .back-link:hover{color:var(--accent);border-color:var(--accent)}
     @media (max-width:720px){
       thead th:nth-child(7),tbody td:nth-child(7){display:none}
       thead th:nth-child(6),tbody td:nth-child(6){display:none}
@@ -34,7 +36,8 @@
 </head>
 <body>
   <header>
-    <h1>📚 Tra nghĩa từ vựng (Novice 1 + Level 2)</h1>
+    <a href="index.html" class="back-link" aria-label="Về trang chủ">← Về trang chủ</a>
+    <h1 style="margin-top:12px">📚 Tra nghĩa từ vựng (Novice 1 + Level 2)</h1>
     <p class="sub">File đơn (chỉ HTML). Gõ tiếng Trung / pinyin / tiếng Việt để tìm — hỗ trợ tìm không dấu.</p>
   </header>
 
